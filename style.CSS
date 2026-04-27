@@ -1,0 +1,153 @@
+ body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+/* NAVBAR */
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #000;
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  color: #ffd700;
+  font-size: 26px;
+}
+
+nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+nav li {
+  cursor: pointer;
+  position: relative;
+}
+
+nav li::after {
+  content: "";
+  height: 2px;
+  width: 0;
+  background: #ffd700;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  transition: 0.3s;
+}
+
+nav li:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  height: 70vh;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 45px;
+  font-weight: bold;
+  background-size: cover;
+  background-position: center;
+}
+
+.slide::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+.slide.active {
+  display: flex;
+}
+
+/* NEWS */
+.news {
+  padding: 60px;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  flex: 1;
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px #ffd700;
+}
+
+.card img {
+  width: 100%;
+}
+
+.card h3 {
+  padding: 15px;
+}
+
+/* MATCHES */
+.matches {
+  padding: 60px;
+}
+
+.match-card {
+  padding: 20px;
+  background: #111;
+  border-left: 4px solid #ffd700;
+  margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #111;
+}
+
+/* MOBILE */
+@media(max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 0;
+    top: 60px;
+    background: #000;
+    width: 200px;
+  }
+
+  nav.active ul {
+    display: flex;
+  }
+
+  .cards {
+    flex-direction: column;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
